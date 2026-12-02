@@ -9,6 +9,8 @@ It keeps a low profile while you play, blocks ads by default and keeps your favo
 
 ### [⬇ Download Vanta for Windows](https://github.com/iZeyros/Vanta-browser/releases/latest/download/VantaSetup.exe)
 
+[![Donate](https://img.shields.io/badge/%E2%99%A5%20Donate-Ko--fi-ff5e5b?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/izeyros)
+
 [Français](../README.md) · **English**
 
 </div>
@@ -116,6 +118,12 @@ Vanta then **updates itself**: every version is signed and checked before it is 
 | `F12 · Ctrl+Shift+I` | Developer tools (on websites) |
 
 All shortcuts are also listed in *Settings › Keyboard shortcuts*.
+
+## Support Vanta
+
+Vanta is free, with no ads and no telemetry, and it will stay that way. If you like it, you can support its development with a small donation: it helps me spend more time on it.
+
+<a href="https://ko-fi.com/izeyros"><img src="https://img.shields.io/badge/%E2%99%A5%20Donate%20on%20Ko--fi-ff5e5b?style=for-the-badge&logo=kofi&logoColor=white" alt="Donate on Ko-fi"></a>
 
 ## Licence
 
