@@ -13,6 +13,8 @@ Il se fait discret quand tu joues, bloque les pubs par défaut et garde tes appl
 
 ### [⬇ Télécharger Vanta pour Windows](https://github.com/iZeyros/Vanta-browser/releases/latest/download/VantaSetup.exe)
 
+[![Faire un don](https://img.shields.io/badge/%E2%99%A5%20Faire%20un%20don-Ko--fi-ff5e5b?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/izeyros)
+
 **Français** · [English](docs/README.en.md)
 
 </div>
@@ -173,6 +175,12 @@ Dans `%APPDATA%\Vanta`, uniquement sur ton PC. Vanta n'a pas de compte et n'envo
 L'installateur de GitHub n'est pas signé : clique sur *Informations complémentaires › Exécuter quand même*.
 Si ton PC utilise le *contrôle intelligent des applications*, qui bloque sans proposer de contourner, installe
 plutôt la version du **Microsoft Store** : elle est signée par Microsoft et n'est jamais bloquée.
+
+## Soutenir Vanta
+
+Vanta est gratuit, sans publicité ni télémétrie, et le restera. Si tu l'apprécies, tu peux soutenir son développement par un petit don : ça aide à y consacrer plus de temps.
+
+<a href="https://ko-fi.com/izeyros"><img src="https://img.shields.io/badge/%E2%99%A5%20Faire%20un%20don%20sur%20Ko--fi-ff5e5b?style=for-the-badge&logo=kofi&logoColor=white" alt="Faire un don sur Ko-fi"></a>
 
 ## Développement
 
