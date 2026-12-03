@@ -145,6 +145,22 @@ src/
   theme.rs       thèmes complets (palettes) servis en vanta://theme.css
                  + thème « custom » (fond, texte, arrondi) dont les autres couleurs sont
                  dérivées par mélange (`mix`), clair ou sombre selon la luminance du fond
+  mods.rs        mods de pages : mods fournis + mods.json (`user-<ms>`), sites nettoyés
+                 (`clean_site`), CSS ≤ 64 Ko ; `script()` = une feuille « adoptée »
+                 (CSSStyleSheet, non bloquée par la CSP des sites) remplacée à chaque réévaluation ;
+                 win/pagemods.rs : script dans les onglets (`refresh_mods`), commandes `mod_*`
+  clip.rs        clips et GIF : `rect_js` (plus grande vidéo visible, sinon la page), `frame_params`
+                 (Page.captureScreenshot réduit à 480 px), `encode_gif` (crate gif, NeuQuant,
+                 délais d'après l'heure des images), scripts MediaRecorder `clip_start_js` /
+                 `clip_stop_js` (WebM en base64 dans la page) / `clip_chunk_js` (lu par 2 Mo) ;
+                 win/clip.rs : `App.rec`, `Ev::Rec(RecEv)` (routé vers la fenêtre de l'onglet),
+                 GIF ~12 images/s (20 s max, arrêt si on quitte l'onglet), clip 60 s max,
+                 fichier copié en CF_HDROP (`native::set_clipboard_file`), badge #rec-badge
+  live.rs        alertes de live sans API : `parse_channel` (twitch.tv/<login>, youtube.com/@x,
+                 /channel/UC…), Twitch = aperçu static-cdn.jtvnw.net/previews-ttv/live_user_<login>
+                 (200 en direct, redirection sinon) + titre lu dans og:description ; YouTube = page
+                 <chaîne>/live (cookie SOCS=CAI) : lien canonique watch?v= + isLiveNow ou
+                 itemprop isLiveBroadcast sans endDate ; `Settings.live_channels` (50 max)
   packs.rs       thèmes complets (« mods ») : thèmes fournis + themes.json, fichiers dans
                  themes\<id>\ (wallpaper.<ext>, sound-<événement>.<ext>), export / import
                  .vantatheme (JSON + base64, noms de fichiers en liste blanche, tailles plafonnées)
@@ -177,6 +193,12 @@ src/
                  --lang en-US, CDP fuseau UTC + langue (`native::tor_harden`, à chaque page),
                  recherche `storage::DDG_ONION` ; .onion ouvert ailleurs -> fenêtre Tor
                  (`security::is_onion`, garde de navigation). Arti avec `onion-service-client`
+  win/workspaces.rs espaces de travail : liste dans `Settings.workspaces` (commune aux fenêtres),
+                 `Tab.ws`, espace affiché `WinState.ws_active` (+ dernier onglet par espace
+                 `ws_last`), gardés dans la session ; `activate` passe à l'espace de l'onglet,
+                 `close_tab` / Ctrl+Tab / Ctrl+1..9 restent dans l'espace ; commandes `ws_*`, `tab_ws`.
+                 Onglets verticaux : purement dans ui/chrome.html (`html.vtabs`, #tabs déplacé
+                 dans #vtabs ; la page suit le rectangle de #content)
   win/omni.rs    suggestions de la barre d'adresse (onglets, favoris, historique, complétion)
   win/site.rs    zoom mémorisé par site, demandes d'autorisation (bulle) et menu du cadenas
                  ; mode sombre forcé (CDP Emulation.setAutoDarkModeOverride par onglet,
@@ -196,6 +218,21 @@ src/
   win/notify.rs  notifications : modèle unique, centre (cloche), actions gardées côté Rust
   win/groups.rs  groupes d'onglets (couleurs, onglets toujours côte à côte)
   win/gamealert.rs  alerte jeux gratuits (question unique, vérification toutes les 3 h)
+  win/livealerts.rs alertes de live : vérification toutes les 5 min (fil + `Ev::LiveResult`),
+                 notification au passage en direct (résumé si plusieurs), menu « live » du
+                 bouton de la barre latérale (aligné « side »), commandes `live_*` ;
+                 `apply_settings` garde `live_channels` (gérées seulement par `live_*`) ;
+                 photo de profil = og:image de la page (CDN Twitch / YouTube seulement,
+                 `valid_avatar`), cherchée à l'ajout puis une fois par session si absente
+  win/greedy.rs  onglets gourmands : toutes les 10 s, `native::page_metrics` (CDP Performance :
+                 TaskDuration, Timestamp, JSHeapUsedSize) sur les onglets d'arrière-plan de
+                 toutes les fenêtres (pas son, pas suspendus, pas PiP, pas sites ignorés) ->
+                 `Ev::TabPerf` ; CPU ≥ seuil 3 mesures de suite ou mémoire JS ≥ seuil ->
+                 notification (« ask ») ou `discard_tab` (« auto »), 15 min entre deux alertes
+  win/battery.rs mode batterie : `native::on_battery` (GetSystemPowerStatus) toutes les 20 s ;
+                 actif = délais de veille 2 min / déchargement 20 min (`shorter`), animations
+                 coupées et halo retiré (`eff_reduce_motion` / `eff_glow` dans `theme_key`),
+                 musique coupée, fond de l'accueil figé (`vantaBattery`), badge #bat-badge
   win/pricealert.rs commandes `wish_*` de l'accueil, alerte de prix (toutes les 6 h, 1re après 90 s)
   win/tip.rs     infobulles de l'interface (petite fenêtre flottante sans focus ni clics)
   favicons.rs    cache des icônes de sites
