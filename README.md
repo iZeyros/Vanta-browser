@@ -21,7 +21,9 @@ Il se fait discret quand tu joues, bloque les pubs par défaut et garde tes appl
 
 <br>
 
-![Interface de Vanta : page d'accueil et panneau Vanta Core](docs/screenshots/interface.png)
+![Interface de Vanta : page d'accueil](docs/screenshots/interface.png)
+
+![Thème Synthwave : fond animé, sons et musique](docs/screenshots/theme-synthwave.png)
 
 ## Pourquoi Vanta ?
 
@@ -75,6 +77,12 @@ pour jouer sans que le navigateur te ralentisse.
 - **Mode lecture** (F9) : l'article seul, sans pub ni menu, avec taille, police et thème réglables. **Traduction** des pages en un clic.
 - **Fonds d'écran d'accueil** : aurore, grille rétro, particules, ou ton image, GIF ou vidéo.
 - **Thèmes complets** (comme les mods d'Opera GX) : Lofi, Synthwave, Espace, Sakura, Arcade… couleurs, police, forme des onglets, fond d'écran animé, **sons de frappe** et **musique de fond** composée en direct (aucun fichier). Crée les tiens, exporte-les en `.vantatheme`, importe ceux des autres, ou utilise tes propres sons.
+- **Espaces de travail** (Jeu, Travail, Perso…) : chaque espace a ses onglets, Ctrl+Maj+1 à 9 pour passer de l'un à l'autre.
+- **Mods de pages** : YouTube sans Shorts, Twitch épuré, Wikipédia confortable… activables d'un clic ; crée et partage les tiens (fichiers `.vantamod`).
+- **Alertes de live** : suis tes streamers Twitch et YouTube, Vanta te prévient quand ils lancent un direct (sans compte).
+- **Onglets gourmands et mode batterie** : un onglet d'arrière-plan qui abuse du processeur ou de la mémoire est signalé ou mis en pause ; sur batterie, Vanta économise l'énergie.
+- **Clips et GIF** : Ctrl+Maj+G pour un GIF de la vidéo ou de la page, clip vidéo avec le son ; copiés, prêts à coller dans Discord.
+- **Onglets verticaux** en option, dans une colonne réductible aux icônes.
 - **Paramètres avec recherche** : tape « musique », « pub » ou « ram » pour trouver le bon réglage.
 - **Personnalisation poussée** : thème sur mesure (fond, texte, arrondi), boutons de la barre d'outils et blocs de la page d'accueil (horloge, recherche, sites fréquents…) à afficher et à ordonner, mode compact, largeur des onglets, barre latérale à gauche, à droite ou masquée.
 - **Capture d'écran** (Ctrl+Maj+S) : une zone, la partie visible ou la page entière, enregistrée dans *Images › Vanta* et copiée dans le presse-papiers.
@@ -86,6 +94,12 @@ pour jouer sans que le navigateur te ralentisse.
 - **En français ou en anglais** : la langue de Windows est choisie automatiquement, modifiable dans *Réglages › Général*.
 - **Assistant de premier lancement** : langue, thème, recherche, bloqueur, jeux gratuits et import de tes favoris en quelques clics.
 - **Infobulles, menus et notifications** au style de Vanta, et réglages appliqués immédiatement partout, sans recharger les pages.
+
+![Alertes de live Twitch et YouTube](docs/screenshots/lives.png)
+
+![Onglets verticaux et espaces de travail](docs/screenshots/onglets-verticaux.png)
+
+![Mods de pages](docs/screenshots/mods.png)
 
 ![Bloc-notes dans le panneau latéral et thème Minuit](docs/screenshots/notes.png)
 
@@ -133,6 +147,7 @@ L'installateur télécharge toujours la dernière version. **Vanta se met ensuit
 | `Alt+Début` | Page d'accueil |
 | `Ctrl+Maj+N` | Fenêtre de navigation privée |
 | `Ctrl+Maj+X` | Fenêtre Tor (anonyme, sites .onion) |
+| `Ctrl+Maj+1` … `9` | Passer à l'espace de travail 1 à 9 |
 | `Ctrl+Maj+E` | Activer ou couper le VPN |
 | `Ctrl+Maj+S` | Capture d'écran d'une zone de la page |
 | `F5 · Ctrl+R` | Actualiser |
