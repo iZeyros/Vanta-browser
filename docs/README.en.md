@@ -17,7 +17,9 @@ It keeps a low profile while you play, blocks ads by default and keeps your favo
 
 <br>
 
-![Vanta: home page and the Vanta Core panel](screenshots/interface.png)
+![Vanta: home page](screenshots/interface-en.png)
+
+![Synthwave theme: animated background, sounds and music](screenshots/theme-synthwave-en.png)
 
 ## Why Vanta?
 
@@ -58,12 +60,22 @@ automatically; change it in *Settings › General*).
 - **Notepad** in the side panel, **Discord, YouTube Music, Spotify** or your own sites in the side panel.
 - **Mini player**, **split screen**, **tab groups**, **pinned tabs**, **per-site zoom**, **reader mode** (F9) and **page translation**.
 - **Full themes** (like Opera GX mods): Lofi, Synthwave, Space, Sakura, Arcade… colors, font, tab shape, animated wallpaper, **typing sounds** and **background music** composed live (no files). Create your own, export them as `.vantatheme`, import other people's, or use your own sounds.
+- **Workspaces** (Gaming, Work, Personal…): each workspace has its own tabs, Ctrl+Shift+1 to 9 to switch.
+- **Page mods**: YouTube without Shorts, clean Twitch, comfortable Wikipedia… one click to turn on; create and share your own (`.vantamod` files).
+- **Live alerts**: follow your Twitch and YouTube streamers, Vanta lets you know when they go live (no account needed).
+- **Greedy tabs and battery mode**: a background tab that hogs the CPU or memory is reported or paused; on battery, Vanta saves power.
+- **Clips and GIFs**: Ctrl+Shift+G for a GIF of the video or page, video clip with sound; copied, ready to paste into Discord.
+- **Vertical tabs** as an option, in a column that collapses to icons.
 - **Searchable settings**: type “music”, “ads” or “ram” to find the right setting.
 - **Deep customization**: custom theme (background, text, corner rounding), choose and reorder the toolbar buttons and the home page blocks (clock, search, top sites…), compact mode, tab width, sidebar on the left, the right or hidden.
 - **Screenshots** (Ctrl+Shift+S): an area, the visible part or the full page, saved to *Pictures › Vanta* and copied to the clipboard.
 - **Forced dark mode**: darkens websites that have no dark theme, with per-site exceptions (padlock).
 - **Import** bookmarks and history from Chrome, Edge, Brave and Opera, **export** bookmarks to a standard HTML file.
 - **Crash recovery**: a crashed page reloads by itself and your tabs are restored.
+
+![Twitch and YouTube live alerts](screenshots/lives-en.png)
+
+![Page mods](screenshots/mods-en.png)
 
 ![Notepad in the side panel with the Midnight theme](screenshots/notes.png)
 
@@ -106,6 +118,7 @@ Vanta then **updates itself**: every version is signed and checked before it is 
 | `Alt+Home` | Home page |
 | `Ctrl+Shift+N` | Private window |
 | `Ctrl+Shift+X` | Tor window (anonymous, .onion sites) |
+| `Ctrl+Shift+1` … `9` | Switch to workspace 1 to 9 |
 | `Ctrl+Shift+E` | Turn the VPN on or off |
 | `Ctrl+Shift+S` | Screenshot of an area of the page |
 | `F5 · Ctrl+R` | Reload |
