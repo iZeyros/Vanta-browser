@@ -257,8 +257,12 @@ Toutes les WebView partagent **un seul environnement WebView2** (mêmes processu
 Les onglets masqués passent en `MemoryUsageTargetLevel::Low`, et les onglets restaurés ne sont
 créés qu'au premier clic.
 
-Données : `%APPDATA%\Vanta` (settings.json, bookmarks.json, session.json, history.sqlite,
-block_stats.json, profil WebView2).
+Données : `%APPDATA%\Vanta` (settings.json, bookmarks.json, session.json, history.db,
+block_stats.json, notes.json…, profil WebView2). Depuis la 0.4.0, ces fichiers sont chiffrés
+(DPAPI, `src/vault.rs`, en-tête `VANTA-DPAPI1`) ; l'historique est une base SQLite en mémoire
+enregistrée chiffrée (au plus une fois par minute et à la fermeture). Sauvegardes quotidiennes :
+`backups\AAAA-MM-JJ` (`src/backup.rs`). Pour tester sans toucher au vrai profil :
+`$env:VANTA_DATA_DIR="D:\VantaTest"`.
 
 ## Traductions
 
@@ -335,3 +339,8 @@ Pour ajouter un texte : l'écrire en français, puis ajouter sa traduction dans 
   ```
 
   puis mettre à jour le commit dans `docs/ubo/LICENSE.txt` et lancer `publish-readme.ps1`.
+- `publish-readme.ps1` **signe** `docs/ubo/resources.json` avec la clé de publication
+  (`vanta-release sign-file docs\ubo\resources.json ubo-resources` → `resources.json.sig`) et
+  envoie les deux fichiers. Ces scriptlets sont du code exécuté dans les pages : Vanta refuse un
+  fichier sans signature valide (il garde alors la version déjà téléchargée), même s'il vient du
+  dépôt GitHub. Une compilation sans `assets/update-public.key` ne vérifie rien (développement).
