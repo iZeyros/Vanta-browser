@@ -48,6 +48,18 @@
 - GIF, clip et lecteur réduit : les scripts de Vanta ne donnent plus à la page le droit d'ouvrir des fenêtres ou de passer en plein écran.
 - Une page en arrière-plan ne peut plus déclencher les sons de frappe ; les noms de chaînes ne peuvent plus maquiller une notification (caractères d'inversion du texte retirés).
 - Composants mis à jour : SQLite (faille corrigée), analyseur d'adresses `url` (plantage sur certaines adresses blob:), client Tor Arti 0.49.
+- **VPN : l'adresse IP réelle ne peut plus fuir par WebRTC.** Une page pouvait débloquer WebRTC elle-même ou retrouver le constructeur d'origine ; c'est corrigé, et les connexions WebRTC déjà ouvertes sont coupées dès que le VPN s'active.
+- **Fenêtres popup** (connexion Google, Discord…) : avec le VPN activé ou dans la fenêtre Tor, elles s'ouvrent dans un onglet de Vanta (avec toutes ses protections) au lieu d'une fenêtre sans protection, d'où l'adresse IP réelle pouvait fuir.
+- **Protection contre les empreintes** renforcée : le brouillage ne peut plus être retiré par le site, et couvre aussi OffscreenCanvas.
+- **Fenêtre Tor** : aucune application externe ne peut être lancée depuis une page (elle se connecterait sans Tor) ; si le relais Tor ne démarre pas, la fenêtre ne s'ouvre pas du tout au lieu de naviguer en direct.
+- **Icônes de sites en ligne** : Google n'est plus contacté ; option désactivée par défaut sur les nouvelles installations.
+- **Effacer l'historique** l'efface vraiment du disque (avant, les adresses restaient lisibles dans le fichier).
+- Pages internes : aucun code ne peut plus s'exécuter depuis le HTML (politique de sécurité stricte) ; liens `microsoft-edge:` bloqués (ils ouvraient la page dans Edge, hors du VPN) ; fichiers .rdp, .theme et autres formats dangereux traités comme des programmes ; liens http tentés d'abord en https ; Vanta ne parle qu'à une instance lancée par le même compte Windows.
+
+### Tes données protégées
+- **Chiffrement sur le disque** : favoris, réglages, onglets, historique, notes, thèmes, mods, liste de souhaits et autorisations des sites sont chiffrés avec la protection de Windows liée à ton compte. Copiés sur un autre PC, un autre compte Windows ou dans un cloud, ces fichiers sont illisibles. Les noms des icônes en cache ne révèlent plus les sites visités, et l'historique interne du moteur web (en clair) est effacé à chaque lancement.
+- **Sauvegardes automatiques** : une copie par jour (7 jours gardés), restaurable en un clic dans *Paramètres › Sauvegardes* (l'état actuel est gardé avant chaque restauration). Un fichier illisible n'est jamais écrasé : il est mis de côté.
+- Les données des versions précédentes sont converties au premier lancement (une sauvegarde est faite avant). Attention : une version plus ancienne de Vanta ne sait pas lire les données converties.
 
 ### Corrections
 - **Ctrl+Maj+B** (afficher / masquer la barre de favoris) ne faisait rien.
@@ -57,8 +69,8 @@
 
 ### Texte « Nouveautés de cette version » pour le Microsoft Store (copier-coller)
 
-Espaces de travail (Jeu, Travail, Perso…) avec leurs propres onglets, Ctrl+Maj+1 à 9. Onglets verticaux en option, réductibles aux icônes. Mods de pages : YouTube sans Shorts, Twitch épuré, Wikipédia confortable… et tes propres mods à créer et partager. Alertes de live : une notification quand tes streamers Twitch et YouTube lancent un direct. Onglets gourmands mis en pause, mode batterie pour les PC portables. GIF et clips vidéo en un raccourci, prêts à coller dans Discord.
+Espaces de travail (Jeu, Travail, Perso…) avec leurs propres onglets, Ctrl+Maj+1 à 9. Onglets verticaux en option, réductibles aux icônes. Mods de pages : YouTube sans Shorts, Twitch épuré, Wikipédia confortable… et tes propres mods à créer et partager. Alertes de live : une notification quand tes streamers Twitch et YouTube lancent un direct. Onglets gourmands mis en pause, mode batterie pour les PC portables. GIF et clips vidéo en un raccourci, prêts à coller dans Discord. Sécurité renforcée : plus aucune fuite d'adresse IP par WebRTC ou par les fenêtres popup avec le VPN, protection contre les empreintes plus robuste.
 
 ### "What's new in this version" for the Microsoft Store (copy and paste)
 
-Workspaces (Gaming, Work, Personal…) with their own tabs, Ctrl+Shift+1 to 9. Optional vertical tabs that collapse to icons. Page mods: YouTube without Shorts, clean Twitch, comfortable Wikipedia… and your own mods to create and share. Live alerts: a notification when your Twitch and YouTube streamers go live. Greedy tabs paused, battery mode for laptops. GIFs and video clips in one shortcut, ready to paste into Discord.
+Workspaces (Gaming, Work, Personal…) with their own tabs, Ctrl+Shift+1 to 9. Optional vertical tabs that collapse to icons. Page mods: YouTube without Shorts, clean Twitch, comfortable Wikipedia… and your own mods to create and share. Live alerts: a notification when your Twitch and YouTube streamers go live. Greedy tabs paused, battery mode for laptops. GIFs and video clips in one shortcut, ready to paste into Discord. Stronger security: no more IP leaks through WebRTC or popup windows while the VPN is on, sturdier anti-fingerprinting.
