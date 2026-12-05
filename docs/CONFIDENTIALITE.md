@@ -6,6 +6,9 @@ Vanta est un navigateur **sans compte et sans télémétrie** : il n'envoie aucu
 d'utilisation, aucun identifiant et aucune donnée de navigation à ses auteurs. Tes données
 (favoris, historique, réglages, mots de passe enregistrés, téléchargements) restent **uniquement
 sur ton PC**, dans `%APPDATA%\Vanta`.
+Elles y sont **chiffrées** avec la protection de données de Windows, liée à ton compte : copiées
+sur un autre PC ou un autre compte, elles sont illisibles. Une sauvegarde chiffrée est faite chaque
+jour dans `%APPDATA%\Vanta\backups` (7 jours gardés, jamais envoyée sur Internet).
 
 Pour fonctionner, Vanta contacte quelques services. Voici la liste complète, et comment
 désactiver chacun d'eux.
@@ -14,7 +17,7 @@ désactiver chacun d'eux.
 |---|---|---|---|
 | GitHub (`api.github.com`, `github.com`) | Vérifier et télécharger les mises à jour (au démarrage puis toutes les 6 h) | Une requête anonyme vers la page des versions de Vanta | *Réglages › Mises à jour › Ne jamais vérifier* |
 | Listes de filtres (`easylist.to`, `ublockorigin.github.io`, `easylist-downloads.adblockplus.org`, `raw.githubusercontent.com` pour la liste HaGeZi en protection renforcée et pour les scriptlets de uBlock Origin publiés avec Vanta ; en secours, si l'un d'eux ne répond pas : `cdn.jsdelivr.net`, `gitlab.com`) | Mettre à jour le bloqueur de pubs et de traqueurs (tous les 4 jours) | Une requête anonyme de téléchargement des listes | *Réglages › Bloqueur › Bloquer les pubs et les traqueurs* |
-| Google / DuckDuckGo (icônes) | Afficher l'icône d'un site qui n'en fournit pas encore | Le **nom du site** (ex. `exemple.fr`), jamais l'adresse complète | *Réglages › Bloqueur & confidentialité › Icônes de sites en ligne* |
+| DuckDuckGo (icônes, désactivé par défaut) | Afficher l'icône d'un site qui n'en fournit pas encore | Le **nom du site** (ex. `exemple.fr`), jamais l'adresse complète | *Réglages › Bloqueur & confidentialité › Icônes de sites en ligne* |
 | GamerPower (`gamerpower.com`) | Lister les jeux gratuits sur la page d'accueil et, si tu actives l'alerte, vérifier toutes les 3 h s'il y en a de nouveaux | Une requête anonyme (la liste est gardée 1 h en cache) | *Réglages › Jeux gratuits* (accueil et alerte, l'alerte est désactivée par défaut) |
 | CheapShark (`cheapshark.com`) | Chercher un jeu à ajouter à ta liste de souhaits et, si elle n'est pas vide, relire les prix de ses jeux (au plus toutes les heures sur l'accueil, toutes les 6 h pour l'alerte) | Le **titre tapé** dans la recherche, ou les identifiants des jeux de ta liste ; rien d'autre | *Réglages › Liste de souhaits* (vider la liste et ne pas faire de recherche suffit pour ne jamais le contacter) |
 | Google Traduction | Traduire une page, **seulement quand tu cliques sur « Traduire »** | L'adresse de la page à traduire | Ne pas utiliser le bouton « Traduire » |
